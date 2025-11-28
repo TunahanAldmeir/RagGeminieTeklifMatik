@@ -311,12 +311,6 @@ Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
 - [pgvector](https://github.com/pgvector/pgvector) - Vector similarity search
 - [Warden](https://warden.dev) - Docker development environment
 
-## 📧 İletişim
-
-Proje Sahibi - [@yourusername](https://github.com/yourusername)
-
-Proje Linki: [https://github.com/yourusername/teklifmatik](https://github.com/yourusername/teklifmatik)
-
 ---
 
 ⭐️ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
