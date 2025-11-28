@@ -50,10 +50,10 @@ class RfpsTable
                         
                         try {
                             // 1. Parse Text
-                            $text = $parser->parse($record->file_path, 'application/pdf'); // TODO: Dynamic mime
+                            $parsedResult = $parser->parse($record->file_path, 'application/pdf'); // TODO: Dynamic mime
                             
                             // 2. Analyze with Gemini
-                            $requirements = $analyzer->analyze($text);
+                            $requirements = $analyzer->analyze($parsedResult['text']);
                             
                             $record->update([
                                 'requirements' => $requirements,
