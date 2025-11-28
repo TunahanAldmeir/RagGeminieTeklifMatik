@@ -32,6 +32,15 @@ class ProposalsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                \Filament\Actions\Action::make('download_pdf')
+                    ->label('PDF İndir')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->color('success')
+                    ->action(function ($record) {
+                        return response()->streamDownload(function () use ($record) {
+                            echo \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.proposal', ['record' => $record])->output();
+                        }, 'teklif-' . $record->id . '.pdf');
+                    }),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
