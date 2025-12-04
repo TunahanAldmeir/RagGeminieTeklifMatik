@@ -312,6 +312,7 @@ Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
 - [Google Gemini](https://ai.google.dev) - AI/ML
 - [pgvector](https://github.com/pgvector/pgvector) - Vector similarity search
 - [Warden](https://warden.dev) - Docker development environment
+
 ---
 
 ⭐️ Bu projeyi beğendiyseniz yıldız vermeyi unutmayın!
