@@ -17,6 +17,7 @@ TeklifMatik, ihaleleri analiz eden ve bilgi bankanızı kullanarak otomatik olar
 - **Yapay Zeka Analizi**: Gemini 2.0 Flash ile ihale gereksinimlerini otomatik olarak çıkarın
 - **RAG (Retrieval-Augmented Generation)**: Bilgi bankanızı kullanarak bağlama uygun teklifler oluşturun
 - **Çoklu Teklif Versiyonları**: Her ihale için birden fazla teklif versiyonu oluşturun ve karşılaştırın
+- **PDF İhracatı**: Teklifleri profesyonel PDF formatında indirin
 - **Bilgi Bankası**: Şirket portfolyonuzu, geçmiş projelerinizi ve yeteneklerinizi saklayın
 
 ### 🔐 Güvenlik ve Yetkilendirme
@@ -43,7 +44,8 @@ TeklifMatik, ihaleleri analiz eden ve bilgi bankanızı kullanarak otomatik olar
 - **LLM**: Google Gemini 2.0 Flash
 - **Embedding**: text-embedding-004 (768 boyutlu)
 - **Vector Search**: pgvector ile cosine similarity
-- **PDF Parsing**: smalot/pdfparser
+- **PDF Parsing**: LlamaParse (Premium PDF parsing)
+- **PDF Generation**: barryvdh/laravel-dompdf
 
 ### DevOps
 - **Container**: Docker + Warden
@@ -59,6 +61,7 @@ TeklifMatik, ihaleleri analiz eden ve bilgi bankanızı kullanarak otomatik olar
 - Node.js 20+ & NPM
 - Docker & Docker Compose (Warden için)
 - Google Gemini API Key
+- LlamaParse API Key
 
 ## 🚀 Kurulum
 
@@ -112,6 +115,8 @@ DB_USERNAME=teklifmatik
 DB_PASSWORD=teklifmatik
 
 GEMINI_API_KEY=your-gemini-api-key-here
+LLAMA_CLOUD_API_KEY=your-llamaparse-api-key-here
+
 ```
 
 ### 5. Veritabanını Hazırlayın
@@ -268,14 +273,11 @@ autorestart=true
 
 ## 🐛 Sorun Giderme
 
-### PDF Parse Hatası
+### LlamaParse Hatası
 
-**Sorun**: "Invalid object reference for $obj"
-**Çözüm**: TCPDF ile oluşturulmuş gerçek PDF dosyaları kullanın veya manuel veri ekleyin:
+**Sorun**: "LlamaParse parsing timeout" veya "Job failed"
+**Çözüm**: `.env` dosyasında `LLAMA_CLOUD_API_KEY` tanımlı olduğundan emin olun. LlamaParse servisi yoğun olabilir, tekrar deneyin.
 
-```bash
-php artisan db:seed --class=SampleKnowledgeSeeder
-```
 
 ### Queue Job Çalışmıyor
 
